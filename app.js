@@ -5,6 +5,7 @@ const groups = { yokai, item: items, boss: bosses, legend: legends, trophy: trop
 const folders = { yokai: "yokai", item: "item", boss: "boss_dex", legend: "legend", trophy: "trophy", flag: "flags" };
 let device = "old3ds";
 let route = "normal";
+let dexMode = false;
 
 const collator = new Intl.Collator("ja", { numeric: true });
 const pageSize = 30;
@@ -12,6 +13,7 @@ const $ = (selector) => document.querySelector(selector);
 const tabs = [...document.querySelectorAll("[data-tab]")];
 const deviceButtons = [...document.querySelectorAll("[data-device]")];
 const routeButtons = [...document.querySelectorAll("[data-route]")];
+const dexButtons = [...document.querySelectorAll("[data-dex]")];
 const queryInput = $("#query");
 const clearSearch = $("#clear-search");
 const categorySelect = $("#categories");
@@ -43,7 +45,8 @@ function numberLabel(number) {
 }
 
 function imageUrl(group, filename) {
-  return `qr/${route}/${device}/${folders[group]}/${encodeURIComponent(filename)}`;
+  const folder = group === "yokai" && dexMode ? "yokai_dex" : folders[group];
+  return `qr/${route}/${device}/${folder}/${encodeURIComponent(filename)}`;
 }
 
 function entryMeta(entry, group) {
@@ -183,6 +186,9 @@ function render() {
   }
   for (const button of routeButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.route === route));
+  }
+  for (const button of dexButtons) {
+    button.setAttribute("aria-pressed", String((button.dataset.dex === "on") === dexMode));
   }
   for (const body of document.querySelectorAll("[data-prereq]")) {
     body.hidden = body.dataset.prereq !== route;
@@ -361,6 +367,16 @@ for (const button of routeButtons) {
   button.addEventListener("click", () => {
     if (button.dataset.route === route) return;
     route = button.dataset.route;
+    render();
+    writeLocation("push");
+    if (dialog.open && currentEntry) openQr(currentEntry, currentGroup);
+  });
+}
+for (const button of dexButtons) {
+  button.addEventListener("click", () => {
+    const value = button.dataset.dex === "on";
+    if (value === dexMode) return;
+    dexMode = value;
     render();
     writeLocation("push");
     if (dialog.open && currentEntry) openQr(currentEntry, currentGroup);
