@@ -177,9 +177,11 @@ body:has(.qr-dialog[open]) { overflow: hidden; }
 .variants { display: flex; flex-wrap: wrap; gap: .3rem; margin-right: auto; }
 
 @media (max-width: 36rem) {
-  .brand { flex: 1 1 100%; font-size: .98rem; padding-block: .55rem; }
+  .brand { flex: 1 1 100%; font-size: .98rem; padding-block: .55rem; text-wrap: balance; }
   .tabs { width: 100%; gap: .3rem .8rem; }
   .tabs a { min-height: 2.2rem; font-size: .9rem; }
+  .switches { width: 100%; margin-left: 0; overflow-x: auto; gap: .35rem; padding-bottom: .15rem; }
+  .switches .device { flex: 0 0 auto; }
   .gender { margin-left: 0; }
   .controls { align-items: stretch; flex-direction: column; gap: .45rem; }
   .select-field { flex: 1; }
@@ -255,6 +257,8 @@ body.scanning { overflow: hidden; }
 
 /* 機種の切り替え */
 .device { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
+.switches { display: flex; align-items: center; gap: .45rem; margin-left: auto; }
+.switches .device { margin-left: 0; }
 .device-label { color: var(--muted); font-size: .78rem; margin-right: .15rem; }
 .device button {
   min-width: 3.6rem;
