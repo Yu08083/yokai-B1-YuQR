@@ -180,7 +180,7 @@ body:has(.qr-dialog[open]) { overflow: hidden; }
   .brand { flex: 1 1 100%; font-size: .98rem; padding-block: .55rem; text-wrap: balance; }
   .tabs { width: 100%; gap: .3rem .8rem; }
   .tabs a { min-height: 2.2rem; font-size: .9rem; }
-  .switches { width: 100%; margin-left: 0; overflow-x: auto; gap: .35rem; padding-bottom: .15rem; }
+  .switches { width: 100%; margin-left: 0; flex-wrap: wrap; column-gap: .5rem; row-gap: .3rem; }
   .switches .device { flex: 0 0 auto; }
   .gender { margin-left: 0; }
   .controls { align-items: stretch; flex-direction: column; gap: .45rem; }
